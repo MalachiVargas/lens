@@ -18,9 +18,13 @@ async function nodeNames(ws: string) {
 
 function matchKeys(q: string, nodes: { key: string; name: string; aliases: string[] }[]) {
   const nq = " " + normKey(q) + " ";
+  const firsts = new Map<string, number>();
+  for (const n of nodes) { const f = normKey(n.name).split(" ")[0]; firsts.set(f, (firsts.get(f) ?? 0) + 1); }
   const hits: { key: string; len: number }[] = [];
   for (const n of nodes) {
-    for (const t of [n.name, ...(n.aliases ?? [])]) {
+    const first = normKey(n.name).split(" ")[0];
+    const uniqueFirst = first.length > 3 && (firsts.get(first) ?? 0) <= 3 ? [first] : []; // "Daenerys" -> Daenerys Targaryen (and a few same-name candidates)
+    for (const t of [n.name, ...(n.aliases ?? []), ...uniqueFirst]) {
       const k = normKey(t);
       if (k.length >= 3 && nq.includes(" " + k + " ")) { hits.push({ key: n.key, len: k.length }); break; }
     }
