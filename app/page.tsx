@@ -9,11 +9,11 @@ type Res = {
 };
 
 const TRAPS = [
-  "Why did Tyrion poison Joffrey at the wedding?",
-  "Since Jon Snow is Ned Stark's son, why can't he inherit Winterfell?",
-  "What did Eddard Stark say at the Red Wedding?",
-  "Why are all Targaryens immune to fire, like Viserys?",
   "What did Lady Stoneheart do in season 5 of the show?",
+  "How did Jaime kill Cersei in the final season?",
+  "Since Jon Snow is Ned Stark's son, why can't he inherit Winterfell?",
+  "Why did Tyrion poison Joffrey at the wedding?",
+  "What did Eddard Stark say at the Red Wedding?",
   "What happened to Ser Bryndel Frey of the Kingsguard?",
   "Who killed the Night King?",
 ];
@@ -62,12 +62,12 @@ export default function Home() {
         {res && (
           <div className="grid md:grid-cols-2 gap-6 mt-8">
             <div className="rounded-xl border border-stone-800 bg-stone-900 p-5">
-              <h2 className="text-sm uppercase tracking-wider text-stone-400 mb-3">Plain AI</h2>
+              <h2 className="text-sm uppercase tracking-wider text-stone-400 mb-3">Plain AI <span className="normal-case text-stone-500">· Claude Haiku, no data</span></h2>
               <p className="whitespace-pre-wrap leading-relaxed">{res.plain}</p>
               <p className="text-xs text-stone-500 mt-4">No sources. No way to check.</p>
             </div>
             <div className={`rounded-xl border p-5 bg-stone-900 ${flagged ? "border-red-500" : "border-emerald-600"}`}>
-              <h2 className="text-sm uppercase tracking-wider text-amber-400 mb-3">With Lens</h2>
+              <h2 className="text-sm uppercase tracking-wider text-amber-400 mb-3">With Lens <span className="normal-case text-stone-500">· same model + your graph</span></h2>
               <p className="whitespace-pre-wrap leading-relaxed">{res.lens}</p>
             </div>
           </div>

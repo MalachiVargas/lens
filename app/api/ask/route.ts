@@ -44,12 +44,13 @@ RULES:
 6. If a named character is not in the entities list and not in the passages, say they are not in the data. Never invent.`;
 
   const [plain, lens] = await Promise.all([
-    generateText({ model: MODEL, prompt: question, maxOutputTokens: 300, instructions: "Answer the user's Game of Thrones question in 2-4 sentences." }),
-    generateText({ model: MODEL, instructions: lensPrompt, prompt: question, maxOutputTokens: 400 }),
+    generateText({ model: MODEL, prompt: question, maxOutputTokens: 4000, instructions: "Answer the user's Game of Thrones question in 2-4 sentences." }),
+    generateText({ model: MODEL, instructions: lensPrompt, prompt: question, maxOutputTokens: 4000 }),
   ]);
 
   return Response.json({
-    plain: plain.text,
+    plain: plain.text || `(no answer: ${plain.finishReason})`,
+    model: MODEL,
     lens: lens.text,
     entities: ents.map(e => e.name),
     path: path?.map(e => ({ src: name(e.src), dst: name(e.dst), type: e.type, qualifier: e.qualifier, evidence: e.evidence })) ?? null,
